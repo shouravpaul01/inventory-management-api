@@ -1,21 +1,11 @@
 import multer from "multer";
-import path from "path";
-import fs from "fs";
 import { Request, Response, NextFunction } from "express";
 import httpStatus from "http-status";
 import ApiError from "../../errors/ApiErrors";
 import ApiPathError from "../../errors/ApiPathError";
 
-
-/* Ensure upload directory */
-const uploadDir = path.join(process.cwd(), "uploads");
-
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
 /* Storage Config */
-const storage = multer.memoryStorage()
+const storage = multer.memoryStorage();
 
 /*Types*/
 type UploadOptions = {
