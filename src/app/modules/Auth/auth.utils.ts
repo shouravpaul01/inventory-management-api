@@ -3,6 +3,13 @@ import { jwtHelpers } from "../../../helpers/jwtHelpers";
 import ms, { StringValue } from "ms";
 import { IAuthTokens, IAuthUserTokenPayload } from "./auth.interface";
 
+export const getAuthCookieOptions = () => ({
+  httpOnly: true,
+  secure: env.NODE_ENV === "production",
+  sameSite: (env.NODE_ENV === "production" ? "none" : "lax") as "none" | "lax",
+  path: "/",
+});
+
 export const setTokenCookies = (
   res: any,
   payload: IAuthUserTokenPayload | Record<string, unknown>
@@ -19,12 +26,7 @@ export const setTokenCookies = (
     env.REFRESH_TOKEN_EXPIRES_IN as any
   );
 
-  const cookieOptions = {
-    httpOnly: true,
-    secure: env.NODE_ENV === "production",
-    sameSite: "lax" as const,
-    path: "/",
-  };
+  const cookieOptions = getAuthCookieOptions();
 
   if (res && typeof res.cookie === "function") {
     res.cookie("accessToken", accessToken, {
@@ -53,6 +55,7 @@ export const getRemainingLockoutMinutes = (lockedUntil: Date): number => {
 };
 
 export const AuthUtils = {
+  getAuthCookieOptions,
   setTokenCookies,
   calculateLockoutExpiry,
   getRemainingLockoutMinutes,
