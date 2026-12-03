@@ -1,33 +1,32 @@
-
-
 import { PrismaClient } from "@prisma/client";
 import { initiateSuperAdmin } from "../db/seed";
 
+const globalForPrisma = globalThis as unknown as {
+  prisma?: PrismaClient;
+  prismaSeeded?: boolean;
+};
 
+const prisma = globalForPrisma.prisma ?? new PrismaClient();
 
-// const prisma = new PrismaClient();
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
 
-const prisma = new PrismaClient();
-
-// Handle connection issues
 async function connectPrisma() {
   try {
     await prisma.$connect();
     console.log("Prisma connected to the database successfully!");
 
-    // initiate super admin
-    initiateSuperAdmin();
+    if (!globalForPrisma.prismaSeeded) {
+      globalForPrisma.prismaSeeded = true;
+      await initiateSuperAdmin();
+    }
   } catch (error) {
     console.error("Prisma connection failed:", error);
-    process.exit(1); 
+    if (!process.env.VERCEL) {
+      process.exit(1);
+    }
   }
-
-  // Graceful shutdown
-  process.on("SIGINT", async () => {
-    await prisma.$disconnect();
-    console.log("Prisma disconnected due to application termination.");
-    process.exit(0);
-  });
 }
 
 connectPrisma();
