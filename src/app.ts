@@ -14,6 +14,7 @@ import { globalTokenLimiter } from "./app/middlewares/tokenBucketLimiter";
 import { RequestContext } from "./helpers/requestContext";
 
 const app: Application = express();
+app.set("trust proxy", 1);
 
 // ─── CORS Configuration ──────────────────────────────────────────────────────
 // Origins are loaded from env so they work in both dev and production.
