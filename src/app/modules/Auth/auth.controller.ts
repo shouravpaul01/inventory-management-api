@@ -27,6 +27,18 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const updateMe = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user?.id;
+  const result = await AuthService.updateMe(userId!, req.body);
+
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "Profile updated successfully",
+    data: result,
+  });
+});
+
 const refreshToken = catchAsync(async (req: Request, res: Response) => {
   const token = req.cookies?.refreshToken || req.body?.refreshToken;
   const result = await AuthService.refreshToken(token, res);
@@ -99,6 +111,7 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
 export const AuthController = {
   login,
   getMe,
+  updateMe,
   refreshToken,
   changePassword,
   logout,

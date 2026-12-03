@@ -69,7 +69,6 @@ app.use(cookieParser(process.env.COOKIE_SECRET || "changeme-in-production"));
 app.use(express.json({ limit: "1mb" }));           // single, size-limited JSON parser
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(compression());                             // gzip responses
-app.use(express.static("public"));
 
 // Morgan: verbose in dev, minimal in production
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
@@ -78,17 +77,14 @@ app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 app.get("/", (req: Request, res: Response) => {
   res.send(
     AppBodyTemplate({
-      message: "Welcome to  Project API 🚀sdfsgfsdfgsdfg",
+      message: "Welcome to UniInventory API",
       version: "1.0.1",
       status: "Active",
-      repoUrl: "",
-      docsUrl: "https://github.com/shouravpaul01",
       showButtons: true,
     }),
   );
 });
 
-// app.use("/uploads", express.static(path.join("/var/www/uploads")));
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 // Setup API routes
 app.use("/api/v1", router);

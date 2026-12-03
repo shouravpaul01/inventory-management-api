@@ -14,11 +14,19 @@ router.post(
 
 router.get("/me", auth(), AuthController.getMe);
 
+router.patch(
+  "/me",
+  auth(),
+  validateRequest(AuthValidations.updateProfile),
+  AuthController.updateMe
+);
+
 router.post("/refresh-token", AuthController.refreshToken);
 
 router.post(
   "/change-password",
   auth(),
+  validateRequest(AuthValidations.changePassword),
   AuthController.changePassword
 );
 

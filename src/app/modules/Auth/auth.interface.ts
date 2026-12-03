@@ -9,6 +9,12 @@ export interface IChangePasswordPayload {
   newPassword: string;
 }
 
+export interface IUpdateProfilePayload {
+  firstName?: string;
+  lastName?: string | null;
+  phone?: string | null;
+}
+
 export interface IForgotPasswordPayload {
   email: string;
 }

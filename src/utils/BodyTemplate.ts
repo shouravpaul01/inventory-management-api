@@ -45,7 +45,7 @@ export const AppBodyTemplate = (config: TemplateConfig = {}) => {
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Coreverapro API - ${status}</title>
+        <title>UniInventory API - ${status}</title>
         <style>
           body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -136,7 +136,7 @@ export const AppBodyTemplate = (config: TemplateConfig = {}) => {
       </head>
       <body>
         <div class="container">
-          <div class="logo">🩺 Coreverapro</div>
+          <div class="logo">UniInventory</div>
           <h1>${message}</h1>
           
           <div class="status">
@@ -145,7 +145,7 @@ export const AppBodyTemplate = (config: TemplateConfig = {}) => {
           
           ${
             status === "Active"
-              ? "<p>Medical document analyzer</p>"
+              ? "<p>University Department Inventory Management System</p>"
               : additionalContent
           }
           

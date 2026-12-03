@@ -6,7 +6,6 @@ import ApiError from "../../errors/ApiErrors";
 import handleClientError from "../../errors/handleClientError";
 import handleValidationError from "../../errors/handleValidationError";
 import handleZodError from "../../errors/handleZodError";
-import parsePrismaValidationError from "../../errors/parsePrismaValidationError";
 import { IGenericErrorMessage } from "../../interfaces/error";
 
 import { TokenExpiredError } from "jsonwebtoken";

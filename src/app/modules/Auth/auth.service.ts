@@ -16,6 +16,7 @@ import {
   IForgotPasswordPayload,
   ILoginPayload,
   IResetPasswordPayload,
+  IUpdateProfilePayload,
   IVerifyResetOtpPayload,
 } from "./auth.interface";
 import {
@@ -278,6 +279,13 @@ const changePassword = async (
   userId: string,
   payload: IChangePasswordPayload
 ) => {
+  if (payload.oldPassword === payload.newPassword) {
+    throw new ApiError(
+      httpStatus.BAD_REQUEST,
+      "New password must be different from your current password."
+    );
+  }
+
   const auth = await prisma.userAuth.findUnique({
     where: { userId },
   });
@@ -310,6 +318,65 @@ const changePassword = async (
   });
 
   return { message: "Password updated successfully!" };
+};
+
+const updateMe = async (
+  userId: string,
+  payload: IUpdateProfilePayload
+) => {
+  const existing = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      phone: true,
+    },
+  });
+
+  if (!existing) {
+    throw new ApiError(httpStatus.NOT_FOUND, "User profile not found!");
+  }
+
+  const updateData: {
+    firstName?: string;
+    lastName?: string | null;
+    phone?: string | null;
+  } = {};
+
+  if (payload.firstName !== undefined) {
+    updateData.firstName = payload.firstName.trim();
+  }
+  if (payload.lastName !== undefined) {
+    const trimmed = payload.lastName?.trim() || "";
+    updateData.lastName = trimmed ? trimmed : null;
+  }
+  if (payload.phone !== undefined) {
+    const trimmed = payload.phone?.trim() || "";
+    updateData.phone = trimmed ? trimmed : null;
+  }
+
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: updateData,
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      phone: true,
+    },
+  });
+
+  await AuditService.logUpdate({
+    module: "Auth",
+    entityType: "User",
+    entityId: userId,
+    actorId: userId,
+    beforeData: existing,
+    afterData: updated,
+  });
+
+  return getMe(userId);
 };
 
 const forgotPassword = async (payload: IForgotPasswordPayload) => {
@@ -452,6 +519,7 @@ const resetPassword = async (payload: IResetPasswordPayload) => {
 export const AuthService = {
   login,
   getMe,
+  updateMe,
   refreshToken,
   changePassword,
   forgotPassword,

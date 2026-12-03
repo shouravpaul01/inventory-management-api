@@ -11,7 +11,6 @@ const envSchema = z.object({
     .default("development"),
   COMPOSE_FILE: z.string().optional(),
   FRONTEND_URL: z.string().url("FRONTEND_URL must be a valid URL"),
-  BACKEND_IMAGE_URL: z.string().url("BACKEND_IMAGE_URL must be a valid URL"),
   PORT: z.coerce.number().default(5000),
   DATABASE_URL: z.string().url("DATABASE_URL must be a valid URL"),
   REDIS_URL: z.string().default("redis://localhost:6379"),
@@ -48,14 +47,6 @@ const envSchema = z.object({
   CLOUDINARY_API_SECRET: z
     .string()
     .min(1, "CLOUDINARY_API_SECRET is required"),
-
-  CLOUDINARY_URL: z
-    .string()
-    .url("CLOUDINARY_URL must be a valid URL")
-    .optional(),
-    EPHE_PATH: z.string().default("./ephe"),
-
-
 
   // Admin Seed Data
   ADMIN_NAME: z.string().min(1, "ADMIN_NAME is required"),

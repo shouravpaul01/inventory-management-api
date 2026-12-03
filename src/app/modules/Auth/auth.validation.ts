@@ -49,6 +49,46 @@ const refreshToken = z.object({
   }),
 });
 
+const changePassword = z.object({
+  body: z.object({
+    oldPassword: z.string().nonempty("Current password is required."),
+    newPassword: z
+      .string()
+      .min(6, "New password must be at least 6 characters."),
+  }),
+});
+
+const updateProfile = z.object({
+  body: z
+    .object({
+      firstName: z
+        .string()
+        .trim()
+        .min(1, "First name cannot be empty.")
+        .max(80, "First name is too long.")
+        .optional(),
+      lastName: z
+        .string()
+        .trim()
+        .max(80, "Last name is too long.")
+        .nullable()
+        .optional(),
+      phone: z
+        .string()
+        .trim()
+        .max(30, "Phone number is too long.")
+        .nullable()
+        .optional(),
+    })
+    .refine(
+      (data) =>
+        data.firstName !== undefined ||
+        data.lastName !== undefined ||
+        data.phone !== undefined,
+      { message: "At least one profile field must be provided." }
+    ),
+});
+
 export const AuthValidations = {
   register,
   verifyOtp,
@@ -57,4 +97,6 @@ export const AuthValidations = {
   verifyResetOtp,
   resetPassword,
   refreshToken,
+  changePassword,
+  updateProfile,
 };
